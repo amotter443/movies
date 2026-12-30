@@ -3,16 +3,15 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import re
-from sklearn.utils import _to_object_array
 pd.options.mode.chained_assignment = None  # default='warn'
 
 #Read in data
-df = pd.read_csv(r'\lb_tmdb.csv')
+df = pd.read_csv(r'lb_tmdb.csv')
 
 #Read in secondary LB sources
-ratings = pd.read_csv(r'\ratings.csv')
-reviews = pd.read_csv(r'\reviews.csv')
-diary = pd.read_csv(r'\diary.csv')
+ratings = pd.read_csv(r'ratings.csv')
+reviews = pd.read_csv(r'reviews.csv')
+diary = pd.read_csv(r'diary.csv')
 
 ###############  DIARY SECTION ###############
 
@@ -160,7 +159,7 @@ df['runtime'] = np.where(df['runtime']=='None',0,df['runtime'])
 
 
 #Add in new credit-related data
-credits = pd.read_csv(r'\movie_stats.csv')
+credits = pd.read_csv(r'movie_stats.csv')
 credits.drop(['Date','Name'], axis=1, inplace=True)
 df = df.merge(credits, on=['id','Year'], how='left')
 
@@ -175,4 +174,4 @@ df['female_directed'] = np.where(df['female_directed'].isnull(),0,df['female_dir
 print(df)
 
 #Print to CSV
-df.to_csv(r'\movie_data_cleaned.csv',header=True, index = False)
+df.to_csv(r'movie_data_cleaned.csv',header=True, index = False)

@@ -9,7 +9,7 @@ nltk.download('vader_lexicon')
 
 
 #Read in data
-df = pd.read_csv(r'\movie_data_cleaned.csv')
+df = pd.read_csv(r'movie_data_cleaned.csv')
 
 
 ############## SYNOPSIS SECTION ##############
@@ -41,16 +41,22 @@ df_fd.columns = ['Frequency']
 df_fd.index.name = 'Word'
 #Filter to at least 15 occurances
 df_fd = df_fd[df_fd['Frequency']>=15]
-df_fd.to_csv(r'\movie_overview_fd.csv',header=True, index = True)
+df_fd.to_csv(r'movie_overview_fd.csv',header=True, index = True)
 
 
 #Add Film Sentiments to DF
-df['overview'] = df.overview.str.replace('[^a-zA-Z ]', '')
+df['overview'] = (
+    df['overview']
+    .fillna('')
+    .astype(str)
+    .str.replace('[^a-zA-Z ]', '', regex=True)
+)
 analyzer = SentimentIntensityAnalyzer()
-df['negativity_percentage'] = [analyzer.polarity_scores(x)['neg'] for x in df['overview']]
-df['neutrality_percentage'] = [analyzer.polarity_scores(x)['neu'] for x in df['overview']]
-df['positivity_percentage'] = [analyzer.polarity_scores(x)['pos'] for x in df['overview']]
-df['movie_sentiment'] = [analyzer.polarity_scores(x)['compound'] for x in df['overview']]
+sentiment_scores = [analyzer.polarity_scores(x) for x in df['overview']]
+df['negativity_percentage'] = [score['neg'] for score in sentiment_scores]
+df['neutrality_percentage'] = [score['neu'] for score in sentiment_scores]
+df['positivity_percentage'] = [score['pos'] for score in sentiment_scores]
+df['movie_sentiment'] = [score['compound'] for score in sentiment_scores]
 
 #Show polarity outcomes
 print(df)
@@ -85,7 +91,7 @@ df_fd.columns = ['Frequency']
 df_fd.index.name = 'Word'
 #Filter to at least 4 occurances
 df_fd = df_fd[df_fd['Frequency']>=4]
-df_fd.to_csv(r'\movie_title_fd.csv',header=True, index = True)
+df_fd.to_csv(r'movie_title_fd.csv',header=True, index = True)
 
 
 #Drop overview, tagline, and ID columns because they won't be needed anymore
@@ -93,4 +99,4 @@ df.drop(['overview','tagline','id'], axis=1, inplace=True)
 
 
 #Print to CSV
-df.to_csv(r'\movie_data_final.csv',header=True, index = False)
+df.to_csv(r'movie_data_final.csv',header=True, index = False)

@@ -11,10 +11,10 @@ import pandas as pd
 API_key = ''
 
 #Read in data
-df = pd.read_csv(r'\watched.csv')
+df = pd.read_csv(r'watched.csv')
 
 #For Update Run: Change date to last script execution 
-df = df[(df['Date'] > '2023-11-17')]
+df = df[(df['Date'] > '2026-01-03')]
 
 
 #Drop Letterboxd URI 
@@ -71,12 +71,12 @@ for i in range (0,len(df)):
 print(df)
 
 #Write to CSV
-#df.to_csv(r'\lb_tmdb.csv',header=True, index = False)
+#df.to_csv(r'lb_tmdb.csv',header=True, index = False)
 
 #For Update Run:
-df.to_csv(r'\lb_tmdb_newentries.csv',header=True, index = False)
-df_prev = pd.read_csv(r'\lb_tmdb.csv')
+df.to_csv(r'lb_tmdb_newentries.csv',header=True, index = False)
+df_prev = pd.read_csv(r'lb_tmdb.csv')
 api_results = pd.concat([df_prev,df],ignore_index=True)
 api_results.sort_values(by='Date',inplace=True)
-api_results.to_csv(r'\lb_tmdb.csv',header=True, index = False)
+api_results.to_csv(r'lb_tmdb.csv',header=True, index = False)
 

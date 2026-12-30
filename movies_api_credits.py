@@ -11,12 +11,12 @@ import pandas as pd
 API_key = ''
 
 #Read in previous data
-df = pd.read_csv(r'\lb_tmdb.csv')
-cast_full = pd.read_csv(r'\cast.csv')
-crew_full = pd.read_csv(r'\crew.csv')
+df = pd.read_csv(r'lb_tmdb.csv')
+cast_full = pd.read_csv(r'cast.csv')
+crew_full = pd.read_csv(r'crew.csv')
 
 #For Update Run: Change date to last script execution 
-df = df[(df['Date'] > '2023-11-17')]
+df = df[(df['Date'] > '2026-01-03')]
 
 #Letterboxd logged titles, i.e. titles for the API to search for
 title = df['id'].astype(str).tolist()
@@ -74,5 +74,5 @@ for i in range (0,len(title)):
                 print("Non-200 response")
 
 #Write to CSV
-cast_full.to_csv(r'\cast.csv',header=True, index = False)
-crew_full.to_csv(r'\crew.csv',header=True, index = False)
+cast_full.to_csv(r'cast.csv',header=True, index = False)
+crew_full.to_csv(r'crew.csv',header=True, index = False)

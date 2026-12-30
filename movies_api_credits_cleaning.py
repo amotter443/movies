@@ -3,8 +3,9 @@ import numpy as np
 import pandas as pd
 
 #Read in previous data
-cast_full = pd.read_csv(r'\cast.csv')
-crew_full = pd.read_csv(r'\crew.csv')
+cast_full = pd.read_csv(r'cast.csv')
+crew_full = pd.read_csv(r'crew.csv')
+movie_data = pd.read_csv(r'lb_tmdb.csv')
 
 
 #Derriving aggregate stats for cast
@@ -44,8 +45,7 @@ movie_stats_cr.reset_index(inplace=True)
 #Merge both dataframes
 movie_stats = movie_stats_ca.merge(movie_stats_cr, on=['id'], how='left')
 print(len(movie_stats))
-#Read in and merge tmdb df
-movie_data = pd.read_csv(r'\lb_tmdb.csv')
+#Merge tmdb df
 movie_stats = movie_stats.merge(movie_data, on=['id'], how='left')
 #Drop everything except Date, Name, and Year
 movie_stats.drop(['original_language','overview','popularity','vote_average','vote_count','genres','revenue','runtime','tagline'], axis=1, inplace=True)
@@ -92,8 +92,8 @@ crew_stats_yearly.drop(['DELETE'], axis=1, inplace=True)
 print(crew_stats_yearly)
 
 
-cast_stats.to_csv(r'\cast_stats.csv',header=True, index = False)
-crew_stats.to_csv(r'\crew_stats.csv',header=True, index = False)
-movie_stats.to_csv(r'\movie_stats.csv',header=True, index = False)
-cast_stats_yearly.to_csv(r'\cast_trended_stats.csv',header=True, index = False)
-crew_stats_yearly.to_csv(r'\crew_trended_stats.csv',header=True, index = False)
+cast_stats.to_csv(r'cast_stats.csv',header=True, index = False)
+crew_stats.to_csv(r'crew_stats.csv',header=True, index = False)
+movie_stats.to_csv(r'movie_stats.csv',header=True, index = False)
+cast_stats_yearly.to_csv(r'cast_trended_stats.csv',header=True, index = False)
+crew_stats_yearly.to_csv(r'crew_trended_stats.csv',header=True, index = False)

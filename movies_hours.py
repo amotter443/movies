@@ -3,7 +3,6 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import re
-from sklearn.utils import _to_object_array
 pd.options.mode.chained_assignment = None  # default='warn'
 
 #Read in data
