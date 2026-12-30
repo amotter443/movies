@@ -22,10 +22,9 @@ try:
         secret.read_file(secret_file)
 except FileNotFoundError as exc:
     raise FileNotFoundError(
-        "MongoDB configuration not found. "
+        f"MongoDB configuration not found: {secret_path}. "
         "Copy secrets.toml.example to secrets.toml and add the Atlas credentials."
     ) from exc
-
 
 def config_value(name):
     value = secret["mongodb"][name].strip()
@@ -52,9 +51,9 @@ db = conn["letterboxd"]
 
 collection = db.get_collection("master_df")
 
-#For Execution: Change date to last script execution 
-df_new = df_new[(df_new['Logged_Date'] > '2023-11-17')]
-#Write to df
+# Replace the complete master dataset so reruns are idempotent and do not
+# depend on a hard-coded last-run date.
+collection.delete_many({})
 collection.insert_many(df_new.to_dict('records'))
 
 ######### Cast Dataframe section #########
