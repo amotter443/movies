@@ -1,4 +1,8 @@
 #Load Requisite Libraries
+from configparser import ConfigParser
+from pathlib import Path
+from urllib.parse import quote_plus
+
 import pandas as pd
 from pymongo import MongoClient
 
@@ -11,13 +15,36 @@ cast_trended = pd.read_csv(r'\cast_trended_stats.csv')
 crew_trended = pd.read_csv(r'\crew_trended_stats.csv')
 
 
-#Mongo credentials that will be in secret.toml
-username = ''
-password = ''
-cluster = ''
+# MongoDB configuration
+secret_path = Path(__file__).with_name("secrets.toml")
+secret = ConfigParser(interpolation=None)
+try:
+    with secret_path.open(encoding="utf-8") as secret_file:
+        secret.read_file(secret_file)
+except FileNotFoundError as exc:
+    raise FileNotFoundError(
+        f"MongoDB configuration not found: {secret_path}. "
+        "Copy secrets.toml.example to secrets.toml and add the Atlas credentials."
+    ) from exc
 
-#Establish connection to MongoDB
-mongo_uri = 'mongodb+srv://%s:%s@%s.ycr5yln.mongodb.net/?retryWrites=true&w=majority' % (username, password, cluster)
+
+def config_value(name):
+    value = secret["mongodb"][name].strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        value = value[1:-1]
+    return value
+
+
+username = config_value("username")
+password = config_value("password")
+cluster_host = config_value("cluster_host").rstrip("/")
+
+# Establish connection to MongoDB
+mongo_uri = (
+    f"mongodb+srv://{quote_plus(username)}:{quote_plus(password)}"
+    f"@{cluster_host}/letterboxd"
+    f"?authSource=admin&retryWrites=true&w=majority"
+)
 conn = MongoClient(mongo_uri)
 #Connect to database in cluster
 db = conn["letterboxd"]
